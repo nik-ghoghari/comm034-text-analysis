@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.localdata/
+evidence/
+.venv/
+venv/
+terraform/terraform.tfvars
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Text Analysis{% endblock %}</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mut:#667085;--acc:#2f5bea;--ok:#12805c;--warn:#b54708;--line:#e4e7ec}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 -apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#101828;color:#fff;padding:14px 28px;display:flex;gap:24px;align-items:center}
+header b{font-size:17px;margin-right:auto}header a{color:#cbd5e1;text-decoration:none}header a:hover{color:#fff}
+main{max-width:1050px;margin:26px auto;padding:0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:18px}
+h1{font-size:22px;margin:0 0 6px}h2{font-size:16px;margin:0 0 12px}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.badge{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600}
+.analysed{background:#e0e9ff;color:#1d3fbf}.cached{background:#d1fadf;color:var(--ok)}.partial{background:#fef0c7;color:var(--warn)}.duplicate_in_batch{background:#eadcff;color:#5b21b6}
+button,.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:600;cursor:pointer}
+.flash{background:#fff4e5;border:1px solid #ffd8a8;padding:10px 14px;border-radius:8px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.stat{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:12px 14px}.stat b{font-size:24px;display:block}.stat span{color:var(--mut);font-size:12px}
+code{background:#f2f4f7;padding:1px 5px;border-radius:4px;font-size:12.5px}.mut{color:var(--mut)}
+.bar{height:10px;background:var(--acc);border-radius:5px}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style></head><body>
+<header><b>COMM034 · Text Analysis Service</b><a href="{{ url_for('index') }}">Analyse files</a><a href="{{ url_for('report') }}">Warehouse report</a></header>
+<main>{% with m = get_flashed_messages() %}{% for x in m %}<div class="flash">{{ x }}</div>{% endfor %}{% endwith %}
+{% block body %}{% endblock %}</main></body></html>

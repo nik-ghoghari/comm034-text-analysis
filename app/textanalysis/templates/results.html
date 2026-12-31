@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}
+<div class="card"><h1>Batch results</h1>
+<div class="grid">
+<div class="stat"><b>{{ batch.total_files }}</b><span>files submitted ({{ batch.unique_files }} unique)</span></div>
+<div class="stat"><b>{{ batch.cache_hits }}</b><span>served from cache</span></div>
+<div class="stat"><b>{{ '%.0f'|format(batch.wall_ms) }} ms</b><span>wall-clock time</span></div>
+<div class="stat"><b>{{ '%.0f'|format(batch.sum_individual_ms) }} ms</b><span>sum of per-file processing times</span></div></div></div>
+<div class="card"><table><tr><th>File</th><th>SHA-256</th><th>Outcome</th><th>Time</th>
+{% if 'word_freq' in chosen %}<th>Top words</th>{% endif %}{% if 'sentence_stats' in chosen %}<th>Sentence length</th>{% endif %}</tr>
+{% for f in batch.files %}<tr><td>{{ f.filename }}</td><td><code>{{ f.sha256[:12] }}…</code></td>
+<td><span class="badge {{ f.status }}">{{ f.status.replace('_',' ') }}</span></td><td>{{ '%.1f'|format(f.duration_ms) }} ms</td>
+{% if 'word_freq' in chosen %}<td>{{ f.results.word_freq[:5]|map(attribute='word')|join(', ') }}</td>{% endif %}
+{% if 'sentence_stats' in chosen %}<td>mean {{ f.results.sentence_stats.mean }} · median {{ f.results.sentence_stats.median }} · sd {{ f.results.sentence_stats.std_dev }}</td>{% endif %}</tr>
+{% if 'start_words' in chosen %}<tr><td colspan="6" class="mut">Start words: {{ f.results.start_words[:8]|map(attribute='word')|join(', ') }}</td></tr>{% endif %}
+{% endfor %}</table></div>
+<p><a href="{{ url_for('index') }}">← Analyse more files</a></p>{% endblock %}
